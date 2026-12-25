@@ -1,0 +1,17 @@
+{
+  "name": "Bumper Buddies",
+  "short_name": "Bumper Buddies",
+  "description": "A 90 second bumper car party game for 2 to 8 players.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#1d1b26",
+  "theme_color": "#1d1b26",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

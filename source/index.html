@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" class="fresh loading" data-look="tall">
+<head>
+<meta charset="utf-8">
+<title>Bumper Buddies</title><meta name="claude:search" content="Bumper Buddies is a 3D bumper car party game for 2 to 8 players on phones and computers. Hold to charge, let go to ram, and knock your friends off a floating floor that breaks up from the outside in, without boosting yourself over the edge. Play alone against computer drivers, with friends online through an invite link, or together on one screen. Rounds take 90 seconds on an ice rink, a rooftop, a cargo ship and a spinning dinner table.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d1b26">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="modulepreload" href="js/view/stage.js">
+<link rel="modulepreload" href="js/view/kit.js">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/three.core.min.js">
+<link rel="modulepreload" href="js/view/deck.js">
+<link rel="modulepreload" href="js/sim/arenas.js">
+<link rel="modulepreload" href="js/sim/config.js">
+<link rel="modulepreload" href="js/view/cars.js">
+<link rel="modulepreload" href="js/view/buddies.js">
+<link rel="modulepreload" href="js/view/snacks.js">
+<link rel="modulepreload" href="js/sim/world.js">
+<link rel="modulepreload" href="js/view/items.js">
+<link rel="modulepreload" href="js/view/fx.js">
+<link rel="modulepreload" href="js/view/pools.js">
+<link rel="modulepreload" href="js/view/comic.js">
+<link rel="modulepreload" href="js/view/arenas/rink.js">
+<link rel="modulepreload" href="js/view/arenas/roof.js">
+<link rel="modulepreload" href="js/view/arenas/ship.js">
+<link rel="modulepreload" href="js/view/arenas/table.js">
+<link rel="modulepreload" href="js/audio/sound.js">
+<link rel="modulepreload" href="js/audio/mixer.js">
+<link rel="modulepreload" href="js/audio/render.js">
+<link rel="modulepreload" href="js/audio/effects.js">
+<link rel="modulepreload" href="js/audio/synth.js">
+<link rel="modulepreload" href="js/audio/instruments.js">
+<link rel="modulepreload" href="js/audio/songs.js">
+<link rel="modulepreload" href="js/audio/band.js">
+<link rel="modulepreload" href="js/audio/cues.js">
+<link rel="modulepreload" href="js/round.js">
+<link rel="modulepreload" href="js/sim/bots.js">
+<link rel="modulepreload" href="js/store.js">
+<link rel="modulepreload" href="js/ui/input.js">
+<link rel="modulepreload" href="js/ui/runner.js">
+<link rel="modulepreload" href="js/ui/hud.js">
+<link rel="modulepreload" href="js/ui/dom.js">
+<link rel="modulepreload" href="js/ui/icons.js">
+<link rel="modulepreload" href="js/ui/faces.js">
+<link rel="modulepreload" href="js/ui/controls.js">
+<link rel="modulepreload" href="js/ui/thumbs.js">
+<link rel="modulepreload" href="js/ui/lessons.js">
+<link rel="modulepreload" href="js/ui/words.js">
+<link rel="modulepreload" href="js/ui/menus.js">
+<link rel="modulepreload" href="js/ui/party.js">
+<link rel="modulepreload" href="js/net/online.js">
+<link rel="modulepreload" href="js/net/link.js">
+<link rel="modulepreload" href="js/net/protocol.js">
+<link rel="modulepreload" href="js/net/room.js">
+<link rel="modulepreload" href="js/net/netround.js">
+<link rel="modulepreload" href="js/ui/curtain.js">
+<link rel="modulepreload" href="js/ui/padmenu.js">
+<link rel="modulepreload" href="js/ui/device.js">
+<link rel="modulepreload" href="js/ui/screens/title.js">
+<link rel="modulepreload" href="js/ui/screens/setup.js">
+<link rel="modulepreload" href="js/ui/screens/same.js">
+<link rel="modulepreload" href="js/ui/screens/buddies.js">
+<link rel="modulepreload" href="js/ui/screens/settings.js">
+<link rel="modulepreload" href="js/ui/screens/howto.js">
+<link rel="modulepreload" href="js/ui/screens/friends.js">
+<link rel="modulepreload" href="js/ui/screens/lobby.js">
+<link rel="modulepreload" href="js/ui/screens/pause.js">
+<link rel="modulepreload" href="js/ui/screens/results.js">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="pad"></div>
+<div id="hud" hidden></div>
+<div id="curtain"></div>
+<h1 id="logo" aria-label="Bumper Buddies"><svg viewBox="0 0 548 222" aria-hidden="true" focusable="false">
+<defs>
+<path id="l-B" d="M46.4 -29L46.3 -16Q46.3 -15.1 46.9 -14.5Q47.5 -13.8 48.5 -13.8Q54.6 -13.8 58.6 -16.2Q62.5 -18.6 62.5 -23.8Q62.5 -28.9 58.4 -30.9Q55.1 -32.5 51.2 -32.5Q50.2 -32.5 49.2 -32.4Q46.4 -32.2 46.4 -29ZM46.3 -56.5L46.4 -48.3Q46.4 -46.4 48.7 -46.4Q58.8 -46.4 58.8 -52.1Q58.8 -58.7 49.8 -58.7Q49.2 -58.7 48.7 -58.7Q46.3 -58.7 46.3 -56.5ZM13.6 -69.9Q26 -70.3 44.6 -70.3Q63.2 -70.3 70.4 -70Q77.5 -69.6 83 -64.4Q88.5 -59.2 88.5 -52.4Q88.5 -44.1 81.3 -40.2Q80.6 -39.8 80.6 -39.3Q80.6 -38.7 81.3 -38.5Q86.5 -37.1 90.1 -32.5Q93.6 -27.9 93.6 -21.6Q93.6 -13.7 87.5 -7.3Q81.4 -0.9 68.8 -0.4Q56.2 0.2 50.6 0.2Q45 0.2 13.2 -0.1Q10.3 -0.1 8.5 -2Q6.7 -3.8 6.4 -6.2Q5.6 -15 5.6 -31.9Q5.6 -48.7 6.3 -60.6Q6.6 -65.5 8 -67.7Q9.4 -69.8 13.6 -69.9Z"/>
+<path id="l-u" d="M36.2 -46.5L36.1 -22.1Q36.1 -19.2 37.4 -17.7Q38.7 -16.2 40.8 -16.2Q42.8 -16.2 44.7 -17.8Q46.5 -19.3 47.3 -22L47.3 -28.1Q47.3 -41.3 47.9 -46.1Q48.2 -47.8 49.6 -49.1Q51 -50.4 54.6 -50.7Q58.1 -50.9 61.6 -50.9Q65.1 -50.9 73.5 -50.5Q75.9 -50.4 77.3 -49.1Q78.7 -47.8 78.9 -46.1Q79.6 -39.6 79.6 -26.2Q79.6 -12.7 79.2 -7.8Q78.8 -2.9 77.7 -1.4Q76.6 0.1 73.2 0.1L53.7 0.1Q50.3 0.1 49.2 -1.4Q48 -2.9 47.7 -6.5L47.7 -6.6Q37.4 1.3 26.8 1.3Q16.2 1.3 10.8 -4Q5.3 -9.2 5.2 -18.8Q5 -28.4 5 -35.9Q5 -43.4 5.1 -46Q5.2 -48.6 6.5 -49.8Q7.7 -50.9 11.3 -50.9L30.5 -51.1Q33.7 -51.1 35 -50Q36.2 -48.8 36.2 -46.5Z"/>
+<path id="l-m" d="M91.6 -4.3L91.7 -28.7Q91.7 -31.7 90.2 -33.2Q88.7 -34.7 86.5 -34.7Q84.2 -34.7 82.4 -33.1Q80.5 -31.6 80.5 -28.8L80.6 -14.3Q80.6 -7.4 80.5 -4.8Q80.4 -2.2 79.2 -1.1Q77.9 0.1 74.3 0.1L55.1 0.3Q51.9 0.3 50.7 -0.9Q49.4 -2 49.4 -4.3L49.5 -28.7Q49.5 -31.7 48 -33.2Q46.5 -34.7 44.3 -34.7Q42 -34.7 40.2 -33.1Q38.3 -31.6 38.3 -28.8L38.3 -22.7Q38.3 -9.5 37.7 -4.7Q37.4 -3 36 -1.7Q34.6 -0.4 31.1 -0.2Q27.5 0.1 24 0.1Q20.5 0.1 12.1 -0.3Q9.7 -0.4 8.3 -1.7Q6.9 -3 6.7 -4.7Q6 -11.2 6 -24.6Q6 -38 6.4 -43Q6.8 -47.9 7.9 -49.4Q9 -50.9 12.4 -50.9L31.9 -50.9Q35.3 -50.9 36.5 -49.4Q37.6 -47.9 37.9 -44.3L37.9 -44.2Q45.6 -52.2 57.5 -52.2Q64.8 -52.2 70.2 -49.4Q75.6 -46.6 78.2 -41.2Q81.5 -46.6 87.3 -49.4Q93 -52.2 99.7 -52.2Q109.9 -52.2 116.2 -46.8Q122.5 -41.4 122.7 -31.9Q122.8 -22.4 122.8 -14.9Q122.8 -7.4 122.7 -4.8Q122.6 -2.2 121.4 -1.1Q120.1 0.1 116.5 0.1L97.3 0.3Q94.1 0.3 92.9 -0.9Q91.6 -2 91.6 -4.3Z"/>
+<path id="l-p" d="M43.9 -15.2Q49.8 -15.2 49.8 -25Q49.8 -34.7 43.9 -34.7Q41.6 -34.7 39.8 -33.1Q37.9 -31.6 37.9 -28.8L37.9 -21.1Q37.9 -18.3 39.8 -16.8Q41.6 -15.2 43.9 -15.2ZM11.9 -50.9L30.3 -50.8Q32.7 -50.8 34.5 -49.4Q36.3 -47.9 36.4 -45.2Q40.3 -48.7 45.9 -50.5Q51.4 -52.3 56.8 -52.3Q66.2 -52.3 72.2 -45.7Q78.2 -39 78.2 -25.5Q78.2 -17.8 76.1 -12.4Q74 -6.9 70.4 -4Q63.5 1.3 54 1.3Q44.4 1.3 39 -4.9Q38.3 -5.6 38 -5.3Q37.6 -5 37.6 -4.4Q37.6 2.7 37 11.1Q36.8 14.4 35.7 15.9Q34.6 17.3 31.2 17.3L12 17.3Q8.7 17.3 7.6 15.7Q6.4 14.1 6.3 10.8Q6.1 1.3 6.1 -13.5L6.3 -46.2Q6.3 -48.2 8.2 -49.6Q10 -50.9 11.9 -50.9Z"/>
+<path id="l-e" d="M64.6 -45.6Q70.2 -40.1 70.2 -32.7Q70.2 -21.1 50.6 -21.1Q43.7 -21.1 36.3 -22.4Q36.6 -15.8 38.8 -13.1Q40.9 -10.4 46.4 -10.4Q51.9 -10.4 55.5 -11.6Q59.1 -12.8 61.3 -14.1Q63.5 -15.3 65 -15.3Q66.6 -15.3 67.7 -13.9Q69.4 -12.1 69.4 -9Q69.4 -5.8 68.2 -4.7Q66.9 -3.5 64.2 -2.4Q54.7 1.6 37.2 1.6Q22.7 1.6 13.4 -5.4Q4 -12.3 4 -24.1Q4 -29.8 6.1 -34.6Q8.2 -39.3 11.7 -42.5Q15.2 -45.6 19.8 -47.9Q24.4 -50.1 29.3 -51.1Q34.1 -52.1 41.3 -52.1Q48.4 -52.1 54.9 -50.4Q61.4 -48.6 64.6 -45.6ZM43 -40.7Q36.9 -40.7 36.4 -30.8Q41.2 -30.4 41.4 -30.4Q48 -30.4 48 -34.8Q48 -40.7 43 -40.7Z"/>
+<path id="l-r" d="M12.4 -50.9L31.9 -50.9Q35.3 -50.9 36.6 -49.5Q37.9 -48 37.9 -45.1L37.9 -41.5Q43.5 -52.1 56.1 -52.1Q60.3 -52.1 63 -49.4Q65.7 -46.7 65.7 -42.2Q65.7 -37.7 63.3 -33.3Q60.9 -28.8 56.6 -28.8Q54.6 -28.8 51 -30.9Q47.4 -32.9 45.2 -32.9Q43 -32.9 40.7 -31.3Q38.3 -29.7 38.3 -26Q38.3 -9.9 37.7 -4.7Q37.4 -3 36 -1.7Q34.6 -0.4 31.1 -0.2Q27.5 0.1 24 0.1Q20.5 0.1 12.1 -0.3Q9.7 -0.4 8.3 -1.7Q6.9 -3 6.7 -4.7Q6 -11.2 6 -24.6Q6 -38 6.4 -43Q6.8 -47.9 7.9 -49.4Q9 -50.9 12.4 -50.9Z"/>
+<path id="l-d" d="M38.8 -35.6Q32.9 -35.6 32.9 -25.9Q32.9 -16.1 38.8 -16.1Q41.1 -16.1 43 -17.7Q44.8 -19.2 44.8 -22L44.8 -29.7Q44.8 -32.5 43 -34.1Q41.1 -35.6 38.8 -35.6ZM71.8 -0.2L61.2 0Q55.4 0 53.4 -0.2Q47.2 -0.6 47.2 -7.2Q43.5 -3 37.6 -0.4Q31.8 2.2 26.9 2.2Q16.9 2.2 10.5 -4.4Q4 -11 4 -24.8Q4 -42 15.7 -48.8Q21.9 -52.5 30.2 -52.5Q38.5 -52.5 44.3 -48.8Q46.2 -47.5 46.4 -49.7Q46.6 -51.8 46.6 -56L46.6 -64.3Q46.6 -66.3 46.7 -68.4Q46.8 -70.4 47.9 -71.8Q49 -73.1 52.4 -73.1L71.6 -73.1Q74.9 -73.1 76 -71.5Q77.2 -69.9 77.3 -66.6Q77.6 -52.4 77.6 -37.6Q77.6 -37.6 77.4 -4.9Q77.4 -2.9 75.5 -1.6Q73.7 -0.2 71.8 -0.2Z"/>
+<path id="l-i" d="M12.4 -50.6L31.9 -50.6Q35.3 -50.6 36.5 -49.1Q37.6 -47.6 38 -42.5Q38.3 -37.3 38.3 -23.7Q38.3 -10 37.7 -4.4Q37.4 -2.7 36 -1.4Q34.6 -0.1 31.1 0.2Q27.5 0.4 22.6 0.4Q17.7 0.4 13.7 0.2Q9.7 -0.1 8.3 -1.4Q6.9 -2.7 6.7 -4.4Q6 -10.9 6 -24.4Q6 -37.8 6.4 -42.7Q6.8 -47.6 7.9 -49.1Q9 -50.6 12.4 -50.6ZM23.2 -74.2Q29.8 -74.2 33.1 -71.5Q36.5 -68.9 36.5 -64.3Q36.5 -53.5 22.1 -53.5Q16.3 -53.5 12.2 -56Q8.1 -58.5 8.1 -63.5Q8.1 -74.2 23.2 -74.2Z"/>
+<path id="l-s" d="M28 -13.1Q28 -15.9 25.7 -17.5Q23.3 -19.1 20 -20Q16.6 -20.8 13.2 -22Q9.8 -23.1 7.5 -26Q5.1 -28.8 5.1 -33.5Q5.1 -52.1 34 -52.1Q46.4 -52.1 53.9 -47.9Q56.3 -46.6 57.3 -45.5Q58.3 -44.3 58.3 -41.4Q58.3 -38.5 57.2 -37.1Q56 -35.6 54.9 -35.6Q53.7 -35.6 49.9 -37.9Q46 -40.1 41.9 -40.2Q38.6 -40.2 38.6 -36.9Q38.6 -34.7 40.9 -33.4Q43.2 -32.1 46.5 -31.2Q49.8 -30.2 53.1 -28.9Q56.4 -27.5 58.7 -24.4Q61 -21.2 61 -16.4Q61 2.2 32.1 2.2Q18 2.2 9.1 -1.9Q6.4 -3 5.2 -4.2Q4 -5.3 4 -8.3Q4 -11.4 5.3 -12.7Q6.5 -14 7.4 -14Q8.2 -14 13.1 -11.8Q18 -9.6 23 -9.6Q28 -9.6 28 -13.1Z"/>
+<g id="word"><use href="#l-B" transform="translate(22 97) rotate(-7 48.7 -30)"/><use href="#l-u" transform="translate(113.9 92) rotate(5 42.8 -30)"/><use href="#l-m" transform="translate(194 98) rotate(-4 63.9 -30)"/><use href="#l-p" transform="translate(316.3 93) rotate(5 40.6 -30)"/><use href="#l-e" transform="translate(392 98) rotate(-6 37.1 -30)"/><use href="#l-r" transform="translate(460.7 92) rotate(8 32.9 -30)"/><use href="#l-B" transform="translate(24.8 184) rotate(5 48.7 -30)"/><use href="#l-u" transform="translate(116.7 187) rotate(-5 42.8 -30)"/><use href="#l-d" transform="translate(196.8 182) rotate(5 41.3 -30)"/><use href="#l-d" transform="translate(273.9 186) rotate(-4 41.3 -30)"/><use href="#l-i" transform="translate(351.1 183) rotate(7 22.2 -30)"/><use href="#l-e" transform="translate(389.9 185) rotate(-5 37.1 -30)"/><use href="#l-s" transform="translate(458.6 192) rotate(16 32.5 -30)"/></g>
+</defs>
+<g class="rubber">
+<use href="#word" y="7" stroke-width="30"/>
+<use href="#word" stroke-width="30"/>
+<use href="#word" stroke-width="22" class="shine"/>
+<use href="#word" stroke-width="21.4" y="1.7"/>
+</g>
+<g transform="translate(22 97) rotate(-7 48.7 -30)"><g class="one" style="--i:0"><use href="#l-B"/><use href="#l-B" y="3.2"/></g></g>
+<g transform="translate(113.9 92) rotate(5 42.8 -30)"><g class="one" style="--i:1"><use href="#l-u"/><use href="#l-u" y="3.2"/></g></g>
+<g transform="translate(194 98) rotate(-4 63.9 -30)"><g class="one" style="--i:2"><use href="#l-m"/><use href="#l-m" y="3.2"/></g></g>
+<g transform="translate(316.3 93) rotate(5 40.6 -30)"><g class="one" style="--i:3"><use href="#l-p"/><use href="#l-p" y="3.2"/></g></g>
+<g transform="translate(392 98) rotate(-6 37.1 -30)"><g class="one" style="--i:4"><use href="#l-e"/><use href="#l-e" y="3.2"/></g></g>
+<g transform="translate(460.7 92) rotate(8 32.9 -30)"><g class="one" style="--i:5"><use href="#l-r"/><use href="#l-r" y="3.2"/></g></g>
+<g transform="translate(24.8 184) rotate(5 48.7 -30)"><g class="two" style="--i:6"><use href="#l-B"/><use href="#l-B" y="3.2"/></g></g>
+<g transform="translate(116.7 187) rotate(-5 42.8 -30)"><g class="two" style="--i:7"><use href="#l-u"/><use href="#l-u" y="3.2"/></g></g>
+<g transform="translate(196.8 182) rotate(5 41.3 -30)"><g class="two" style="--i:8"><use href="#l-d"/><use href="#l-d" y="3.2"/></g></g>
+<g transform="translate(273.9 186) rotate(-4 41.3 -30)"><g class="two" style="--i:9"><use href="#l-d"/><use href="#l-d" y="3.2"/></g></g>
+<g transform="translate(351.1 183) rotate(7 22.2 -30)"><g class="two" style="--i:10"><use href="#l-i"/><use href="#l-i" y="3.2"/></g></g>
+<g transform="translate(389.9 185) rotate(-5 37.1 -30)"><g class="two" style="--i:11"><use href="#l-e"/><use href="#l-e" y="3.2"/></g></g>
+<g transform="translate(458.6 192) rotate(16 32.5 -30)"><g class="two" style="--i:12"><use href="#l-s"/><use href="#l-s" y="3.2"/></g></g>
+</svg></h1>
+<div id="ui"></div>
+<div id="note" role="status"></div>
+<div id="fps" aria-hidden="true" hidden></div>
+<div id="sorry" role="alert" hidden><p>This game draws in 3D, and this browser will not let it. Try another browser, or switch on hardware acceleration in its settings.</p></div>
+<noscript><p>Bumper Buddies needs JavaScript.</p></noscript>
+<script type="module" src="js/main.js" onerror="const s = document.getElementById('sorry'); s.firstChild.textContent = 'A part of the game did not arrive. Open the page again.'; s.hidden = false"></script>
+</body>
+</html>
